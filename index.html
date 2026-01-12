@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Chat UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-app {
+      width: 900px;
+      height: 560px;
+      background: #020617;
+      border-radius: 18px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      background: #020617;
+      border-right: 1px solid #1e293b;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .search {
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .chat-item:hover, .chat-item.active {
+      background: #0f172a;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      margin-right: 12px;
+    }
+
+    .chat-info h4 {
+      color: #e5e7eb;
+      font-size: 15px;
+    }
+
+    .chat-info p {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-header h3 {
+      color: #e5e7eb;
+      font-size: 16px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #22c55e;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 60%;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .message.me {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #020617;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.other {
+      background: #0f172a;
+      color: #e5e7eb;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input {
+      padding: 16px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      gap: 12px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      background: #0f172a;
+      border: none;
+      outline: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: #e5e7eb;
+    }
+
+    .chat-input button {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: none;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #020617;
+    }
+
+    @media (max-width: 900px) {
+      .chat-app {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-app">
+
+  <div class="sidebar">
+    <h2>Chats</h2>
+    <div class="search">🔍 Search</div>
+
+    <div class="chat-item active">
+      <div class="avatar"></div>
+      <div class="chat-info">
+        <h4>Alex</h4>
+        <p>Typing...</p>
+      </div>
+    </div>
+
+    <div class="chat-item">
+      <div class="avatar"></div>
+      <div class="chat-info">
+        <h4>Sophia</h4>
+        <p>See you soon</p>
+      </div>
+    </div>
+
+    <div class="chat-item">
+      <div class="avatar"></div>
+      <div class="chat-info">
+        <h4>Design Team</h4>
+        <p>Meeting at 6</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-area">
+    <div class="chat-header">
+      <div class="avatar"></div>
+      <div>
+        <h3>Alex</h3>
+        <div class="status">Online</div>
+      </div>
+    </div>
+
+    <div class="messages">
+      <div class="message other">Hey! Did you check the new UI?</div>
+      <div class="message me">Yes 😄 Looks super clean!</div>
+      <div class="message other">Awesome. Let's ship it today 🚀</div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" placeholder="Type a message..." />
+      <button>Send</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
